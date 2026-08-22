@@ -38,7 +38,7 @@ interface Win {
   x: number;
   y: number;
   z: number;
-  variant?: number;
+  variant?: number | undefined;
 }
 
 const POPUPS = [
@@ -81,7 +81,7 @@ function Desktop() {
     (n = 2) => {
       for (let i = 0; i < n; i++) {
         const v = Math.floor(Math.random() * POPUPS.length);
-        setTimeout(() => spawn("popup", POPUPS[v].title, { variant: v }), i * 160);
+        setTimeout(() => spawn("popup", POPUPS[v]!.title, { variant: v }), i * 160);
       }
     },
     [spawn],
@@ -259,7 +259,7 @@ function WindowBody({
   onMore,
 }: {
   kind: WinKind;
-  variant?: number;
+  variant?: number | undefined;
   onMore: () => void;
 }) {
   if (kind === "notepad") return <Notepad />;
@@ -274,7 +274,7 @@ function WindowBody({
       </div>
     );
   if (kind === "popup") {
-    const p = POPUPS[variant ?? 0];
+    const p = POPUPS[variant ?? 0]!;
     return (
       <div>
         <div className="flex gap-2">

@@ -32,7 +32,7 @@ export function SystemAlerts({ active }: { active: boolean }) {
   return (
     <div className="pointer-events-none fixed bottom-12 right-2 z-[8000] flex flex-col gap-2">
       {queue.map((a) => {
-        const alert = ALERTS[a.i];
+        const alert = ALERTS[a.i]!;
         return (
           <div
             key={a.id}
