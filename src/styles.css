@@ -206,3 +206,20 @@
 @utility animate-xp-marquee {
   animation: xp-marquee 12s linear infinite;
 }
+
+@keyframes nyan-flight {
+  from { transform: translateX(-110px); }
+  to { transform: translateX(calc(100vw + 110px)); }
+}
+
+@keyframes nyan-bob {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(2px); }
+}
+
+.nyan-flight { animation: nyan-flight 8s linear both; }
+.nyan-bob { animation: nyan-bob 0.3s steps(2, end) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nyan-bob { animation: none; }
+}

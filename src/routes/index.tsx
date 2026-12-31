@@ -10,21 +10,22 @@ import { StillThere } from "@/components/xp/StillThere";
 import { SystemAlerts } from "@/components/xp/SystemAlerts";
 import { TrollCalculator } from "@/components/xp/TrollCalculator";
 import { TrollPaint } from "@/components/xp/TrollPaint";
+import { NyanCat } from "@/components/xp/NyanCat";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "TROLL95 — The Worst Website Ever Made On Purpose" },
+      { title: "TROLL95" },
       {
         name: "description",
         content:
-          "A hostile Windows-era desktop simulator: fleeing buttons, backwards loading bars, endless CAPTCHAs, inverted scrolling and popups that multiply.",
+          "Engineered for peak reliability, TROLL95 elevates modern computing with a deeply rewarding, pixel-perfect user experience.",
       },
-      { property: "og:title", content: "TROLL95 — The Worst Website Ever Made On Purpose" },
+      { property: "og:title", content: "TROLL95" },
       {
         property: "og:description",
         content:
-          "Fleeing enter buttons, popups that multiply, inverted scroll wheel and a notepad with a typing speed limit. Enter at your own risk.",
+          "Engineered for peak reliability, TROLL95 elevates modern computing with a deeply rewarding, pixel-perfect user experience.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -187,6 +188,7 @@ function Desktop() {
 
       <SystemAlerts active={entered} />
       <StillThere active={entered} />
+      <NyanCat />
 
       {/* Start menu */}
       {start && (
