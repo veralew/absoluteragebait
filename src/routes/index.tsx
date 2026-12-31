@@ -8,6 +8,8 @@ import { Notepad } from "@/components/xp/Notepad";
 import { EndlessCaptcha } from "@/components/xp/EndlessCaptcha";
 import { StillThere } from "@/components/xp/StillThere";
 import { SystemAlerts } from "@/components/xp/SystemAlerts";
+import { TrollCalculator } from "@/components/xp/TrollCalculator";
+import { TrollPaint } from "@/components/xp/TrollPaint";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,12 +26,14 @@ export const Route = createFileRoute("/")({
         content:
           "Fleeing enter buttons, popups that multiply, inverted scroll wheel and a notepad with a typing speed limit. Enter at your own risk.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Desktop,
 });
 
-type WinKind = "readme" | "notepad" | "captcha" | "download" | "popup" | "docs";
+type WinKind = "readme" | "notepad" | "captcha" | "download" | "popup" | "docs" | "calculator" | "paint";
 
 interface Win {
   id: number;
@@ -139,6 +143,8 @@ function Desktop() {
           { icon: "🚦", label: "verify.exe", kind: "captcha" as WinKind, title: "Are you a robot?" },
           { icon: "💾", label: "free_ram.exe", kind: "download" as WinKind, title: "Downloading RAM..." },
           { icon: "📝", label: "Notepad", kind: "notepad" as WinKind, title: "Untitled - Notepad" },
+          { icon: "🧮", label: "Calculator", kind: "calculator" as WinKind, title: "Calculator" },
+          { icon: "🎨", label: "MS Paint", kind: "paint" as WinKind, title: "MS Paint" },
         ].map((it) => (
           <li key={it.label}>
             <button
@@ -168,7 +174,7 @@ function Desktop() {
           zIndex={w.z}
           troll={w.kind === "popup"}
           shake={w.kind === "popup"}
-          width={w.kind === "captcha" ? 300 : w.kind === "popup" ? 300 : 380}
+          width={w.kind === "captcha" ? 300 : w.kind === "popup" ? 300 : w.kind === "paint" ? 600 : 380}
           onFocus={() => {
             setTop((z) => z + 1);
             setWins((all) => all.map((x) => (x.id === w.id ? { ...x, z: top + 1 } : x)));
@@ -194,6 +200,8 @@ function Desktop() {
               ["Download more RAM", "download", "Downloading RAM..."],
               ["My Documents", "docs", "My Documents"],
               ["Notepad", "notepad", "Untitled - Notepad"],
+              ["Calculator", "calculator", "Calculator"],
+              ["MS Paint", "paint", "MS Paint"],
             ].map(([label, kind, title]) => (
               <li key={label}>
                 <button
@@ -262,6 +270,8 @@ function WindowBody({
   variant?: number | undefined;
   onMore: () => void;
 }) {
+  if (kind === "calculator") return <TrollCalculator />;
+  if (kind === "paint") return <TrollPaint />;
   if (kind === "notepad") return <Notepad />;
   if (kind === "captcha") return <EndlessCaptcha />;
   if (kind === "download")
@@ -305,10 +315,14 @@ function WindowBody({
   return (
     <div data-scroll className="h-[190px] overflow-y-auto bevel-in p-2 font-terminal text-[17px] leading-snug">
       <p className="mb-2 font-pixel text-[10px]">TROLL95 READ ME</p>
-      <p>
-        Welcome to the worst desktop on the internet. Everything here works exactly as intended,
-        which is the problem.
+      <p>Welcome to the best desktop on the internet.</p>
+      <p className="mt-2">
+        Powered by cutting-edge innovation, TROLL95 redefines modern computing with a seamless,
+        intuitive interface engineered for peak reliability and effortless productivity. Every pixel
+        has been thoughtfully optimized to anticipate your needs, streamline your workflow, and
+        deliver a deeply rewarding user experience.
       </p>
+      <p className="mt-2">Thank you for choosing excellence. Please enjoy your stay.</p>
       <p className="mt-2">Known "features":</p>
       <ul className="mt-1 list-disc pl-5">
         <li>The scroll wheel is inverted. Yes, on purpose.</li>

@@ -51,6 +51,10 @@
   --color-xp-red: var(--xp-red);
   --color-xp-desktop: var(--xp-desktop);
   --color-xp-select: var(--xp-select);
+  --color-xp-paint-black: var(--xp-paint-black);
+  --color-xp-paint-blue: var(--xp-paint-blue);
+  --color-xp-paint-red: var(--xp-paint-red);
+  --color-xp-paint-green: var(--xp-paint-green);
 
   --font-pixel: "Press Start 2P", monospace;
   --font-terminal: "VT323", monospace;
@@ -91,6 +95,10 @@
   --xp-red: oklch(0.55 0.2 28);
   --xp-desktop: oklch(0.35 0.05 250);
   --xp-select: oklch(0.5 0.18 258);
+  --xp-paint-black: oklch(0.15 0 0);
+  --xp-paint-blue: oklch(0.45 0.18 260);
+  --xp-paint-red: oklch(0.52 0.22 27);
+  --xp-paint-green: oklch(0.55 0.17 145);
 }
 
 .dark {
@@ -109,6 +117,11 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: none;
     overflow: hidden;
+  }
+
+  body.troll-cursor-active,
+  body.troll-cursor-active * {
+    cursor: none !important;
   }
 }
 

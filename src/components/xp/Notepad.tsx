@@ -48,7 +48,7 @@ export function Notepad() {
           tick();
           setText(next);
         }}
-        placeholder="Type your manifesto here. Slowly."
+        placeholder="Type your manifesto here."
         className="bevel-in h-[130px] w-full resize-none p-1 font-terminal text-[17px] leading-tight text-foreground outline-none"
       />
       <div className="mt-1 flex items-center justify-between font-sans text-[10px]">
